@@ -1,0 +1,103 @@
+body {
+  font-family: 'Pretendard', sans-serif;
+  background-color: #f4f6f8;
+  margin: 0;
+  padding: 40px 20px;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 5px;
+  color: #2c3e50;
+}
+
+.subtitle {
+  text-align: center;
+  color: #7f8c8d;
+  margin-bottom: 30px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 30px;
+}
+
+th, td {
+  border: 1px solid #e2e8f0;
+  padding: 12px;
+  text-align: center;
+}
+
+th {
+  background-color: #f8fafc;
+  color: #475569;
+}
+
+input {
+  width: 90%;
+  padding: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  text-align: right;
+}
+
+input[type="text"] {
+  text-align: left;
+}
+
+.summary {
+  margin-left: auto;
+  width: 300px;
+  font-size: 16px;
+}
+
+.summary .row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+}
+
+.summary .total {
+  font-weight: bold;
+  font-size: 18px;
+  border-top: 2px solid #2c3e50;
+  color: #2563eb;
+  padding-top: 12px;
+}
+
+.actions {
+  margin-top: 30px;
+  text-align: center;
+}
+
+button {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #1d4ed8;
+}
+
+/* 인쇄 시 버튼 숨기기 */
+@media print {
+  body { background: white; padding: 0; }
+  .container { box-shadow: none; padding: 0; }
+  .actions { display: none; }
+  input { border: none; background: transparent; }
+}

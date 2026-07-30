@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>멀티라인 견적서</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>견 적 서</h1>
+    <p class="subtitle">온라인 자동 계산 견적서</p>
+
+    <table id="quoteTable">
+      <thead>
+        <tr>
+          <th>품목 / 규격</th>
+          <th width="100">수량</th>
+          <th width="140">단가 (원)</th>
+          <th width="160">공급가액 (원)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><input type="text" placeholder="품목명 입력" value="기본 서비스 / 항목 1"></td>
+          <td><input type="number" class="qty" value="1" min="0" oninput="calculate()"></td>
+          <td><input type="number" class="price" value="100000" min="0" oninput="calculate()"></td>
+          <td class="amount">0</td>
+        </tr>
+        <tr>
+          <td><input type="text" placeholder="품목명 입력" value="추가 옵션 / 항목 2"></td>
+          <td><input type="number" class="qty" value="2" min="0" oninput="calculate()"></td>
+          <td><input type="number" class="price" value="50000" min="0" oninput="calculate()"></td>
+          <td class="amount">0</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="summary">
+      <div class="row"><span>공급가액 합계:</span> <span id="subtotal">0</span> 원</div>
+      <div class="row"><span>부가세 (10%):</span> <span id="vat">0</span> 원</div>
+      <div class="row total"><span>총 견적금액:</span> <span id="grandTotal">0</span> 원</div>
+    </div>
+
+    <div class="actions">
+      <button onclick="window.print()">📄 PDF 저장 / 인쇄</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
