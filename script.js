@@ -1,26 +1,41 @@
 function calculate() {
-  const qtys = document.querySelectorAll('.qty');
-  const prices = document.querySelectorAll('.price');
-  const amounts = document.querySelectorAll('.amount');
-
+  const qtyInputs = document.querySelectorAll('.qty');
   let subtotal = 0;
 
-  qtys.forEach((qtyInput, index) => {
-    const qty = parseFloat(qtyInput.value) || 0;
-    const price = parseFloat(prices[index].value) || 0;
-    const amount = qty * price;
+  qtyInputs.forEach(input => {
+    const qty = parseFloat(input.value) || 0;
+    const price = parseFloat(input.dataset.price) || 0;
+    const isFree = input.dataset.free === 'true';
+    
+    const row = input.closest('tr');
+    const amountCell = row.querySelector('.amount-cell');
 
-    amounts[index].innerText = amount.toLocaleString();
-    subtotal += amount;
+    if (qty > 0) {
+      if (isFree) {
+        amountCell.innerText = '무료';
+        amountCell.classList.add('free-text');
+      } else {
+        const lineTotal = qty * price;
+        amountCell.innerText = lineTotal.toLocaleString();
+        amountCell.classList.remove('free-text');
+        subtotal += lineTotal;
+      }
+    } else {
+      amountCell.innerText = isFree ? '무료' : '0';
+      if (!isFree) amountCell.classList.remove('free-text');
+    }
   });
 
+  // 부가세 10% 및 합계 계산
   const vat = Math.floor(subtotal * 0.1);
   const grandTotal = subtotal + vat;
 
-  document.getElementById('subtotal').innerText = subtotal.toLocaleString();
-  document.getElementById('vat').innerText = vat.toLocaleString();
-  document.getElementById('grandTotal').innerText = grandTotal.toLocaleString();
+  // 화면 출력
+  document.getElementById('subtotalVal').innerText = subtotal.toLocaleString();
+  document.getElementById('totalVatVal').innerText = grandTotal.toLocaleString();
+  document.getElementById('bannerAmount').innerText = grandTotal.toLocaleString();
 }
 
-// 페이지 로드 시 초기 계산 실행
-window.onload = calculate;
+window.onload = function() {
+  calculate();
+};

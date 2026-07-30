@@ -7,43 +7,215 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="container">
-    <h1>견 적 서</h1>
-    <p class="subtitle">온라인 자동 계산 견적서</p>
+  <div class="page">
+    <div class="watermark-top">LGUplus-InternalUseOnly(사내열람)/2026-04-01T15:56:39/limwid@lguplus.co.kr</div>
+    
+    <!-- Title Section -->
+    <h1 class="main-title">견 적 서</h1>
+    
+    <div class="header-grid">
+      <div class="header-left">
+        <div class="recipient-row">
+          <span>수신 : </span>
+          <input type="text" id="recipient" value="대표님" class="input-inline fw-bold">
+          <span> 귀하</span>
+        </div>
+        <p class="sub-text">다음과 같이 견적서를 제출합니다.</p>
+      </div>
+      
+      <div class="header-right">
+        <div class="info-row"><span class="label">DATE :</span> <input type="date" id="quoteDate" value="2026-07-30" class="input-date"></div>
+        <div class="company-name">LG유플러스 본사 홈천무영업팀</div>
+        <div class="info-row"><span class="label">담당자 :</span> <input type="text" id="manager" value="정 희 옥" class="input-inline align-right"></div>
+        <div class="info-row"><span class="label">연락처 :</span> <input type="text" id="contact" value="010-8080-4669" class="input-inline align-right"></div>
+      </div>
+    </div>
 
-    <table id="quoteTable">
+    <!-- Main Amount Banner -->
+    <div class="grand-total-banner">
+      <span id="bannerAmount" class="amount-large">129,800</span> <span class="unit">원 &lt;VAT포함&gt;</span>
+    </div>
+
+    <!-- Table Section -->
+    <table class="quote-table">
       <thead>
-        <tr>
-          <th>품목 / 규격</th>
-          <th width="100">수량</th>
-          <th width="140">단가 (원)</th>
-          <th width="160">공급가액 (원)</th>
+        <tr class="table-top-bar">
+          <th colspan="3" class="text-left font-large">■ 요금</th>
+          <th colspan="3" class="text-right">
+            총회선수 
+            <input type="number" id="totalLines" value="10" class="input-yellow-box" oninput="calculate()">
+          </th>
+        </tr>
+        <tr class="table-header">
+          <th style="width: 15%;">구분</th>
+          <th style="width: 18%;">상품명</th>
+          <th style="width: 37%;">규격 및 사양</th>
+          <th style="width: 10%;" class="bg-yellow">수량 (입력)</th>
+          <th style="width: 10%;">단가금액</th>
+          <th style="width: 10%;">최종금액</th>
         </tr>
       </thead>
       <tbody>
+        <!-- 3년약정 -->
         <tr>
-          <td><input type="text" placeholder="품목명 입력" value="기본 서비스 / 항목 1"></td>
-          <td><input type="number" class="qty" value="1" min="0" oninput="calculate()"></td>
-          <td><input type="number" class="price" value="100000" min="0" oninput="calculate()"></td>
-          <td class="amount">0</td>
+          <td rowspan="7" class="category-cell">멀티라인<br>(1:8)<br>3년약정</td>
+          <td class="text-left">광랜 인터넷</td>
+          <td class="text-left">100Mbps 속도의 광랜망의 기본 서비스</td>
+          <td><input type="number" class="qty" data-price="25000" oninput="calculate()"></td>
+          <td class="text-right">25,000</td>
+          <td class="amount-cell">0</td>
         </tr>
         <tr>
-          <td><input type="text" placeholder="품목명 입력" value="추가 옵션 / 항목 2"></td>
-          <td><input type="number" class="qty" value="2" min="0" oninput="calculate()"></td>
-          <td><input type="number" class="price" value="50000" min="0" oninput="calculate()"></td>
-          <td class="amount">0</td>
+          <td class="text-left">기가Slim 인터넷</td>
+          <td class="text-left">500Mbps 기가속도의 안정적인 서비스</td>
+          <td><input type="number" class="qty" data-price="30000" oninput="calculate()"></td>
+          <td class="text-right">30,000</td>
+          <td class="amount-cell">0</td>
+        </tr>
+        <tr>
+          <td class="text-left">기가1G 인터넷</td>
+          <td class="text-left">1Gbps 기가속도의 가장 빠른 서비스</td>
+          <td><input type="number" class="qty" data-price="35000" oninput="calculate()"></td>
+          <td class="text-right">35,000</td>
+          <td class="amount-cell">0</td>
+        </tr>
+        <tr>
+          <td class="text-left">실속형 / 주</td>
+          <td class="text-left" rowspan="2">217개 채널</td>
+          <td><input type="number" class="qty" data-price="12000" oninput="calculate()"></td>
+          <td class="text-right">12,000</td>
+          <td class="amount-cell">0</td>
+        </tr>
+        <tr>
+          <td class="text-left">실속형 / 부</td>
+          <td><input type="number" class="qty" data-price="7000" oninput="calculate()"></td>
+          <td class="text-right">7,000</td>
+          <td class="amount-cell">0</td>
+        </tr>
+        <tr>
+          <td class="text-left">기본형 / 주</td>
+          <td class="text-left" rowspan="2">223개 채널</td>
+          <td><input type="number" class="qty" data-price="13000" oninput="calculate()"></td>
+          <td class="text-right">13,000</td>
+          <td class="amount-cell">0</td>
+        </tr>
+        <tr>
+          <td class="text-left">기본형 / 부</td>
+          <td><input type="number" class="qty" data-price="7500" oninput="calculate()"></td>
+          <td class="text-right">7,500</td>
+          <td class="amount-cell">0</td>
+        </tr>
+
+        <!-- 5년약정 -->
+        <tr class="border-thick-top">
+          <td rowspan="7" class="category-cell">멀티라인<br>(1:8)<br>5년약정</td>
+          <td class="text-left">광랜 인터넷</td>
+          <td class="text-left">100Mbps 속도의 광랜망의 기본 서비스</td>
+          <td><input type="number" class="qty" data-price="20000" oninput="calculate()"></td>
+          <td class="text-right">20,000</td>
+          <td class="amount-cell">0</td>
+        </tr>
+        <tr>
+          <td class="text-left">기가Slim 인터넷</td>
+          <td class="text-left">500Mbps 기가속도의 안정적인 서비스</td>
+          <td><input type="number" class="qty" value="2" data-price="25000" oninput="calculate()"></td>
+          <td class="text-right">25,000</td>
+          <td class="amount-cell">50,000</td>
+        </tr>
+        <tr>
+          <td class="text-left">기가1G 인터넷</td>
+          <td class="text-left">1Gbps 기가속도의 가장 빠른 서비스</td>
+          <td><input type="number" class="qty" data-price="30000" oninput="calculate()"></td>
+          <td class="text-right">30,000</td>
+          <td class="amount-cell">0</td>
+        </tr>
+        <tr>
+          <td class="text-left">실속형 / 주</td>
+          <td class="text-left" rowspan="2">217개 채널</td>
+          <td><input type="number" class="qty" value="2" data-price="10000" oninput="calculate()"></td>
+          <td class="text-right">10,000</td>
+          <td class="amount-cell">20,000</td>
+        </tr>
+        <tr>
+          <td class="text-left">실속형 / 부</td>
+          <td><input type="number" class="qty" value="8" data-price="6000" oninput="calculate()"></td>
+          <td class="text-right">6,000</td>
+          <td class="amount-cell">48,000</td>
+        </tr>
+        <tr>
+          <td class="text-left">기본형 / 주</td>
+          <td class="text-left" rowspan="2">223개 채널</td>
+          <td><input type="number" class="qty" data-price="11000" oninput="calculate()"></td>
+          <td class="text-right">11,000</td>
+          <td class="amount-cell">0</td>
+        </tr>
+        <tr>
+          <td class="text-left">기본형 / 부</td>
+          <td><input type="number" class="qty" data-price="6500" oninput="calculate()"></td>
+          <td class="text-right">6,500</td>
+          <td class="amount-cell">0</td>
+        </tr>
+
+        <!-- 장비 3년약정 -->
+        <tr class="border-thick-top">
+          <td rowspan="3" class="category-cell">장비<br>3년약정</td>
+          <td class="text-left">WiFi</td>
+          <td class="text-left">보안이 강화된 정품 통합형 WiFi (무료정책)</td>
+          <td><input type="number" class="qty" data-price="1000" data-free="true" oninput="calculate()"></td>
+          <td class="text-right">1,000</td>
+          <td class="amount-cell free-text">무료</td>
+        </tr>
+        <tr>
+          <td class="text-left">구글셋탑</td>
+          <td class="text-left">국내최초 구글이 들어간 셋탑</td>
+          <td><input type="number" class="qty" data-price="1000" oninput="calculate()"></td>
+          <td class="text-right">1,000</td>
+          <td class="amount-cell">0</td>
+        </tr>
+        <tr>
+          <td class="text-left">UHD3셋탑</td>
+          <td class="text-left">UHD화질과 넷플릭스, 유튜브 등 OTT 지원</td>
+          <td><input type="number" class="qty" data-price="3000" data-free="true" oninput="calculate()"></td>
+          <td class="text-right">3,000</td>
+          <td class="amount-cell free-text">무료</td>
         </tr>
       </tbody>
+      <tfoot>
+        <tr class="bg-light-grey">
+          <td colspan="5" class="text-right fw-bold">월이용료 (VAT별도)</td>
+          <td class="text-right fw-bold" id="subtotalVal">118,000</td>
+        </tr>
+        <tr class="bg-grey">
+          <td colspan="5" class="text-right fw-bold">최종금액(VAT포함)</td>
+          <td class="text-right fw-bold" id="totalVatVal">129,800</td>
+        </tr>
+      </tfoot>
     </table>
 
-    <div class="summary">
-      <div class="row"><span>공급가액 합계:</span> <span id="subtotal">0</span> 원</div>
-      <div class="row"><span>부가세 (10%):</span> <span id="vat">0</span> 원</div>
-      <div class="row total"><span>총 견적금액:</span> <span id="grandTotal">0</span> 원</div>
+    <!-- Bottom Section -->
+    <div class="bottom-section">
+      <h3 class="section-title">■ 사은품 및 특이사항</h3>
+      <div class="notes-box">
+        <p class="notes-header">5년 약정 기준</p>
+        <ul>
+          <li>LG유플러스 광케이블 공사료 및 설치비 전액 면제 (최소 200만원)</li>
+          <li>넷플릭스 지원가능한 UHD 셋탑 무료 정책 적용</li>
+          <li>통합리모컨 객실 당 제공</li>
+          <li>전 객실 기가와이파이 제공 및 본사 AS 가능</li>
+        </ul>
+        <div class="gift-row">
+          <span class="bullet">- LG U+특별 지원금</span>
+          <div class="gift-amount-area">
+            <input type="text" value="2,800,000" class="input-gift"> 원 <span class="gift-desc">지급 ( 신세계 or 이마트 상품권 )</span>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <div class="actions">
-      <button onclick="window.print()">📄 PDF 저장 / 인쇄</button>
+    <div class="watermark-bottom">.LGUplus-InternalUseOnly(사내열람)/2026-04-01T15:56:39/limwid@lguplus.co.kr</div>
+
+    <div class="no-print floating-actions">
+      <button onclick="window.print()" class="btn-primary">🖨️ 견적서 인쇄 / PDF 저장</button>
     </div>
   </div>
 

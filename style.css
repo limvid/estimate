@@ -1,103 +1,314 @@
-body {
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+* {
+  box-sizing: border-box;
   font-family: 'Pretendard', sans-serif;
-  background-color: #f4f6f8;
+}
+
+body {
+  background-color: #f1f5f9;
   margin: 0;
-  padding: 40px 20px;
+  padding: 20px 0;
+  display: flex;
+  justify-content: center;
 }
 
-.container {
-  max-width: 800px;
-  margin: 0 auto;
-  background: #ffffff;
-  padding: 40px;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+.page {
+  background: white;
+  width: 210mm;
+  min-height: 297mm;
+  padding: 15mm 12mm;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  position: relative;
+  font-size: 11px;
+  color: #000;
 }
 
-h1 {
+/* Watermark */
+.watermark-top {
+  font-size: 8px;
+  color: red;
   text-align: center;
   margin-bottom: 5px;
-  color: #2c3e50;
 }
 
-.subtitle {
+.watermark-bottom {
+  font-size: 8px;
+  color: red;
+  text-align: right;
+  margin-top: 15px;
+}
+
+/* Header */
+.main-title {
   text-align: center;
-  color: #7f8c8d;
-  margin-bottom: 30px;
+  font-size: 26px;
+  letter-spacing: 12px;
+  margin: 10px 0 20px 0;
+  font-weight: 800;
 }
 
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-bottom: 30px;
+.header-grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 15px;
 }
 
-th, td {
-  border: 1px solid #e2e8f0;
-  padding: 12px;
-  text-align: center;
+.header-left {
+  font-size: 12px;
 }
 
-th {
-  background-color: #f8fafc;
-  color: #475569;
+.recipient-row {
+  font-size: 14px;
+  margin-bottom: 5px;
 }
 
+.sub-text {
+  margin: 5px 0 0 0;
+  font-size: 11px;
+}
+
+.header-right {
+  text-align: right;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.company-name {
+  font-weight: bold;
+  margin: 3px 0;
+}
+
+.info-row .label {
+  display: inline-block;
+  width: 50px;
+}
+
+/* Inputs */
 input {
-  width: 90%;
-  padding: 8px;
   border: 1px solid #cbd5e1;
-  border-radius: 4px;
+  border-radius: 2px;
+  padding: 2px 4px;
+  font-size: 11px;
+}
+
+.input-inline {
+  border: none;
+  border-bottom: 1px solid #94a3b8;
+  outline: none;
+  background: transparent;
+}
+
+.align-right {
   text-align: right;
 }
 
-input[type="text"] {
-  text-align: left;
-}
-
-.summary {
-  margin-left: auto;
-  width: 300px;
-  font-size: 16px;
-}
-
-.summary .row {
-  display: flex;
-  justify-content: space-between;
-  padding: 8px 0;
-}
-
-.summary .total {
+.fw-bold {
   font-weight: bold;
-  font-size: 18px;
-  border-top: 2px solid #2c3e50;
-  color: #2563eb;
-  padding-top: 12px;
 }
 
-.actions {
-  margin-top: 30px;
+.input-date {
+  border: none;
+  background: transparent;
+  font-weight: bold;
+}
+
+/* Grand Total Banner */
+.grand-total-banner {
   text-align: center;
+  margin: 15px 0 20px 0;
+  padding: 5px 0;
 }
 
-button {
-  background-color: #2563eb;
+.amount-large {
+  font-size: 26px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.unit {
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* Table */
+.quote-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 15px;
+  table-layout: fixed;
+}
+
+.quote-table th, .quote-table td {
+  border: 1px solid #000;
+  padding: 4px;
+  text-align: center;
+  vertical-align: middle;
+  word-break: break-all;
+}
+
+.table-top-bar {
+  background-color: #ffffff;
+}
+
+.font-large {
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.input-yellow-box {
+  width: 45px;
+  background-color: #ffff00;
+  text-align: center;
+  font-weight: bold;
+  border: 1px solid #000;
+}
+
+.table-header th {
+  background-color: #e2e8f0;
+  font-weight: bold;
+}
+
+.bg-yellow {
+  background-color: #ffff00 !important;
+}
+
+.category-cell {
+  background-color: #f8fafc;
+  font-weight: bold;
+  line-height: 1.3;
+}
+
+.text-left {
+  text-align: left !important;
+  padding-left: 6px !important;
+}
+
+.text-right {
+  text-align: right !important;
+  padding-right: 6px !important;
+}
+
+.qty {
+  width: 100%;
+  text-align: center;
+  border: 1px solid #cbd5e1;
+}
+
+.free-text {
+  color: red;
+  font-weight: bold;
+}
+
+.border-thick-top td {
+  border-top: 2px solid #000;
+}
+
+.bg-light-grey {
+  background-color: #f1f5f9;
+}
+
+.bg-grey {
+  background-color: #e2e8f0;
+}
+
+/* Bottom Notes */
+.bottom-section {
+  margin-top: 15px;
+}
+
+.section-title {
+  font-size: 12px;
+  margin: 0 0 5px 0;
+}
+
+.notes-box {
+  font-size: 10.5px;
+  line-height: 1.6;
+}
+
+.notes-header {
+  font-weight: bold;
+  margin: 0 0 3px 0;
+}
+
+.notes-box ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.gift-row {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+}
+
+.bullet {
+  font-weight: bold;
+  margin-right: 5px;
+}
+
+.input-gift {
+  font-weight: bold;
+  color: red;
+  font-size: 13px;
+  width: 110px;
+  text-align: right;
+  border: none;
+  border-bottom: 1px solid #000;
+}
+
+.gift-desc {
+  font-size: 10px;
+  color: #333;
+}
+
+/* Floating Action Button */
+.floating-actions {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+
+.btn-primary {
+  background-color: #1e293b;
   color: white;
   border: none;
-  padding: 12px 24px;
-  font-size: 16px;
-  border-radius: 6px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: bold;
+  border-radius: 30px;
   cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
 }
 
-button:hover {
-  background-color: #1d4ed8;
+.btn-primary:hover {
+  background-color: #0f172a;
 }
 
-/* 인쇄 시 버튼 숨기기 */
+/* Print Style */
 @media print {
-  body { background: white; padding: 0; }
-  .container { box-shadow: none; padding: 0; }
-  .actions { display: none; }
-  input { border: none; background: transparent; }
+  body {
+    background: white;
+    padding: 0;
+  }
+  .page {
+    box-shadow: none;
+    padding: 10mm 10mm;
+    width: 100%;
+    min-height: auto;
+  }
+  .no-print {
+    display: none !important;
+  }
+  input {
+    border: none !important;
+    background: transparent !important;
+  }
+  .input-yellow-box {
+    background-color: transparent !important;
+    border: none !important;
+  }
 }
